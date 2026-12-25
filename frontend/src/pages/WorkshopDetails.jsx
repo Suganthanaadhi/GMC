@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 
-import api from "../services/api";
+import api, { API_ORIGIN } from "../services/api";
 import "./WorkshopDetails.css";
 
 
@@ -49,7 +49,9 @@ const getImageUrl = (path) => {
     return path;
   }
 
-  return path.startsWith("/") ? path : `/${path}`;
+  const local = path.startsWith("/") ? path : `/${path}`;
+  // Uploads live on the API server; other paths are frontend assets.
+  return local.startsWith("/uploads/") ? `${API_ORIGIN}${local}` : local;
 };
 
 const loadRazorpayScript = () => {

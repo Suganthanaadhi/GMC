@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import api from "../services/api";
+import api, { API_ORIGIN } from "../services/api";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -47,7 +47,9 @@ const getImageUrl = (path) => {
     return path;
   }
 
-  return path.startsWith("/") ? path : `/${path}`;
+  const local = path.startsWith("/") ? path : `/${path}`;
+  // Uploads live on the API server; other paths are frontend assets.
+  return local.startsWith("/uploads/") ? `${API_ORIGIN}${local}` : local;
 };
 
 // Navigation

@@ -11,7 +11,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 
-import api from "../services/api";
+import api, { API_ORIGIN } from "../services/api";
 import "./AdminWorkshops.css";
 
 const EMPTY_FORM = {
@@ -351,7 +351,7 @@ const handleSubmit = async (event) => {
     workshop.banner_image?.startsWith("http")
       ? workshop.banner_image
       : workshop.banner_image?.startsWith("/uploads/")
-        ? `http://localhost:5000${workshop.banner_image}`
+        ? `${API_ORIGIN}${workshop.banner_image}`
         : workshop.banner_image
           ? workshop.banner_image
           : ""
@@ -629,7 +629,7 @@ const handleSubmit = async (event) => {
         bannerPreview.startsWith("blob:")
           || bannerPreview.startsWith("http")
           ? bannerPreview
-          : `http://localhost:5000${bannerPreview.startsWith("/") ? "" : "/"}${bannerPreview}`
+          : `${API_ORIGIN}${bannerPreview.startsWith("/") ? "" : "/"}${bannerPreview}`
       }
       alt="Workshop banner preview"
     />

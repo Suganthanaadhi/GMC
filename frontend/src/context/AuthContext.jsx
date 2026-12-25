@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }) => {
         setAccessToken(session.token);
         setApiAccessToken(session.token);
         setUser(session.user);
-      } catch (error) {
+      } catch {
         if (!active) return;
 
         setUser(null);
