@@ -1,12 +1,14 @@
-import { motion, MotionConfig } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
   Lightbulb,
   Code2,
   Users,
+  Rocket,
   CalendarDays,
   MessageCircle,
+  GraduationCap,
   Menu,
   X,
   Sparkles,
@@ -16,15 +18,8 @@ LayoutDashboard,
 UserRound,
 LogOut,
 } from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import LogoArt from "./components/landing/LogoArt";
-import { useLogoJourney } from "./components/landing/useLogoJourney";
-import "./components/landing/LogoJourney.css";
-import { useReveal } from "./components/landing/useReveal";
-import { useDepth } from "./components/landing/useDepth";
-import { useTilt } from "./components/landing/useTilt";
-import Depth from "./components/landing/Depth";
 import {
   BrowserRouter,
   Routes,
@@ -35,22 +30,21 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "./context/useAuth";
-
-// Each page loads only when it is first opened.
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const Forum = lazy(() => import("./pages/Forum"));
-const QuestionDetails = lazy(() => import("./pages/QuestionDetails"));
-const Workshops = lazy(() => import("./pages/Workshops"));
-const WorkshopDetails = lazy(() => import("./pages/WorkshopDetails"));
-const Membership = lazy(() => import("./pages/Membership"));
-const UserDashboardLayout = lazy(() => import("./components/layout/UserDashboardLayout"));
-const AdminDashboardLayout = lazy(() => import("./layouts/AdminDashboardLayout"));
-const Profile = lazy(() => import("./pages/Profile"));
-const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
-const AdminWorkshops = lazy(() => import("./pages/AdminWorkshops"));
-const AdminWorkshopRegistrations = lazy(() => import("./pages/AdminWorkshopRegistrations"));
-const AdminMemberships = lazy(() => import("./pages/AdminMemberships"));
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Forum from "./pages/Forum";
+import QuestionDetails from "./pages/QuestionDetails";
+import Workshops from "./pages/Workshops";
+import WorkshopDetails from "./pages/WorkshopDetails";
+import Membership from "./pages/Membership";
+import UserDashboardLayout from "./components/layout/UserDashboardLayout";
+import AdminDashboardLayout from "./layouts/AdminDashboardLayout";
+import Profile from "./pages/Profile";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminWorkshops from "./pages/AdminWorkshops";
+import AdminWorkshopRegistrations from "./pages/AdminWorkshopRegistrations";
+import AdminMemberships from "./pages/AdminMemberships";
 
 const activities = [
   {
@@ -89,6 +83,12 @@ const activities = [
     color: 'red',
     link: 'Become a member',
   },
+]
+
+const floatingWords = [
+  { label: 'INNOVATE', className: 'word-one' },
+  { label: 'COLLABORATE', className: 'word-two' },
+  { label: 'CREATE', className: 'word-three' },
 ]
 
 
@@ -300,23 +300,14 @@ function Navbar() {
 }
 
 
-const values = [
-  { title: 'Learn', tone: 'var(--orange)', text: 'Explore new technologies through workshops and sessions.' },
-  { title: 'Share', tone: 'var(--green)', text: 'Exchange ideas, questions and answers in the forum.' },
-  { title: 'Collaborate', tone: 'var(--red)', text: 'Work together with curious minds and innovators.' },
-  { title: 'Grow', tone: 'var(--cyan)', text: 'Turn what you learn into meaningful experiences.' },
-]
-
-function HeroArtwork({ travellerRef }) {
+function HeroArtwork() {
   return (
-    <div className="hero-artwork hero-logo-scene">
-      <div className="hero-logo-traveller" ref={travellerRef}>
-        <div className="hero-logo-stage">
-          <div className="hero-logo-shadow" />
-          <div className="hero-logo-tile">
-            <div className="hero-logo-face">
-              <LogoArt />
-            </div>
+    <div className="hero-artwork hero-logo-scene" aria-label="Global Minds Club logo animation">
+      <div className="hero-logo-stage">
+        <div className="hero-logo-shadow" />
+        <div className="hero-logo-tile">
+          <div className="hero-logo-face">
+            <img src="/images/club-logo.png" alt="Global Minds Club — four people around a table" />
           </div>
         </div>
       </div>
@@ -324,25 +315,20 @@ function HeroArtwork({ travellerRef }) {
         <span className="caption-dot" />
         CONNECT · SHARE · CREATE
       </div>
+      <span className="hero-logo-accent accent-orange" />
+      <span className="hero-logo-accent accent-green" />
+      <span className="hero-logo-accent accent-cyan" />
     </div>
   );
 }
 
 function Home() {
-  const travellerRef = useRef(null)
-  useLogoJourney(travellerRef)
-  useReveal()
-  useDepth()
-  useTilt()
-
   return (
     <>
       <Navbar />
-      <div className="scroll-progress" />
 
       <main className="home-main">
-        <section className="hero-section" id="home" data-depth-scene>
-          <Depth scene="hero" word="CONNECT" />
+        <section className="hero-section" id="home">
           <div className="hero-background-circle circle-one" />
           <div className="hero-background-circle circle-two" />
 
@@ -395,7 +381,7 @@ function Home() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.2 }}
             >
-              <HeroArtwork travellerRef={travellerRef} />
+              <HeroArtwork />
             </motion.div>
           </div>
 
@@ -406,44 +392,24 @@ function Home() {
           </div>
         </section>
 
-        <section className="about-section" id="about" data-depth-scene>
-          <Depth scene="about" word="MINDS" />
-          <div className="container about-inner">
-            <div className="about-visual">
-              <div className="about-anchor" data-logo-stop>
-                <div className="about-still">
-                  <LogoArt />
-                </div>
-              </div>
-            </div>
-
-            <div className="about-copy" data-reveal>
-              <span className="section-kicker">WHO WE ARE</span>
-              <h2>
-                Great things happen when
-                <span> minds connect.</span>
-              </h2>
-              <p>
-                Global Minds Club brings together technology enthusiasts,
-                learners and innovators to exchange ideas, explore new
-                technologies and create meaningful experiences.
-              </p>
-
-              <ul className="about-values">
-                {values.map((value) => (
-                  <li key={value.title} style={{ '--tone': value.tone }}>
-                    <strong>{value.title}</strong>
-                    <span>{value.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <section className="intro-strip" id="about">
+          <div className="container intro-inner">
+            <span className="section-kicker">WHO WE ARE</span>
+            <h2>
+              Great things happen when
+              <span> minds connect.</span>
+            </h2>
+            <p>
+              Global Minds Club brings together technology enthusiasts,
+              learners and innovators to exchange ideas, explore new
+              technologies and create meaningful experiences.
+            </p>
           </div>
         </section>
 
         <section className="activities-section" id="activities">
           <div className="container">
-            <div className="section-heading" data-reveal>
+            <div className="section-heading">
               <div>
                 <span className="section-kicker">WHAT WE DO</span>
                 <h2>
@@ -466,16 +432,10 @@ function Home() {
                   <motion.article
                     className={`activity-card ${activity.color}`}
                     key={activity.number}
-                    // Gather from four corners, like the figures in the logo.
-                    initial={{
-                      opacity: 0,
-                      x: index < 2 ? -150 : 150,
-                      y: index % 2 ? 100 : -100,
-                      rotate: index % 2 ? 9 : -9,
-                    }}
-                    whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ type: 'spring', stiffness: 70, damping: 14, delay: index * 0.08 }}
+                    initial={{ opacity: 0, y: 35 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.55, delay: index * 0.1 }}
                   >
                     <div className="activity-top">
                       <div className="activity-icon">
@@ -511,10 +471,9 @@ function Home() {
           </div>
         </section>
 
-        <section className="workshop-section" id="workshops" data-depth-scene>
-          <Depth scene="workshop" word="BUILD" />
+        <section className="workshop-section" id="workshops">
           <div className="container workshop-container">
-            <div className="workshop-copy" data-reveal>
+            <div className="workshop-copy">
               <span className="section-kicker">LEARN BY DOING</span>
               <h2>
                 Turn curiosity
@@ -556,8 +515,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="community-section" id="community" data-depth-scene>
-          <Depth scene="community" word="SHARE" />
+        <section className="community-section" id="community">
           <div className="container community-container">
             <div className="community-visual">
               <div className="community-circle circle-a" />
@@ -566,13 +524,12 @@ function Home() {
                 <MessageCircle size={42} />
                 <span>SHARE IDEAS</span>
               </div>
-              <div className="community-stop" data-logo-stop />
               <span className="community-tag tag-a">ASK</span>
               <span className="community-tag tag-b">LEARN</span>
               <span className="community-tag tag-c">ANSWER</span>
             </div>
 
-            <div className="community-copy" data-reveal>
+            <div className="community-copy">
               <span className="section-kicker">THE COMMUNITY</span>
               <h2>
                 Your questions
@@ -598,7 +555,7 @@ function Home() {
               <div className="membership-decoration decoration-one" />
               <div className="membership-decoration decoration-two" />
 
-              <div className="membership-content" data-reveal>
+              <div className="membership-content">
                 <span className="membership-kicker">
                   YOUR NEXT CHAPTER STARTS HERE
                 </span>
@@ -618,7 +575,6 @@ function Home() {
 
               <div className="membership-mark">
                 <img src="/images/club-logo.png" alt="" />
-                <div className="membership-stop" data-logo-stop data-logo-dock />
               </div>
             </div>
           </div>
@@ -718,9 +674,7 @@ function GuestRoute({ children }) {
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
     <BrowserRouter>
-      <Suspense fallback={<div className="route-loading">Loading...</div>}>
 
 <Routes>
   {/* Public home page */}
@@ -828,9 +782,7 @@ function App() {
   />
 </Routes>
 
-      </Suspense>
     </BrowserRouter>
-    </MotionConfig>
   );
 }
 
