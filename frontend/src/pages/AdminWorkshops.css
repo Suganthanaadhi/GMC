@@ -1,0 +1,497 @@
+
+.admin-workshops {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px 26px 32px;
+  box-sizing: border-box;
+  color: #17243a;
+}
+
+.aw-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 0 25px;
+}
+
+.aw-page-heading h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 0;
+  color: #17243a;
+}
+
+.aw-primary-button,
+.aw-publish-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: #e9902c;
+  color: white;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.aw-primary-button:hover,
+.aw-publish-button:hover {
+  background: #d77b19;
+}
+
+.aw-primary-button:disabled,
+.aw-secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.aw-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  margin-bottom: 17px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.aw-error {
+  color: #b83232;
+  background: #fff1f1;
+  border: 1px solid #f1cccc;
+}
+
+.aw-success {
+  color: #27733b;
+  background: #eff9f0;
+  border: 1px solid #cce8d0;
+}
+
+.aw-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 19px;
+  margin-bottom: 15px;
+  background: white;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+}
+
+.aw-toolbar > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aw-toolbar strong {
+  font-size: 14px;
+}
+
+.aw-toolbar span {
+  color: #8995a5;
+  font-size: 11px;
+}
+
+.aw-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.aw-toolbar select,
+.aw-field input,
+.aw-field textarea,
+.aw-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dfe6ee;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #26364d;
+  font: inherit;
+  font-size: 12px;
+}
+
+.aw-toolbar select {
+  width: auto;
+  min-width: 145px;
+}
+
+.aw-field input:focus,
+.aw-field textarea:focus,
+.aw-field select:focus,
+.aw-toolbar select:focus {
+  border-color: #e9902c;
+  box-shadow: 0 0 0 3px rgba(233, 144, 44, 0.1);
+}
+
+.aw-icon-button {
+  width: 38px;
+  height: 38px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #e3e9f0;
+  border-radius: 8px;
+  background: white;
+  color: #526176;
+  cursor: pointer;
+}
+
+.aw-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.aw-workshop-list {
+  display: grid;
+  gap: 13px;
+}
+
+.aw-workshop-card {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 19px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+}
+
+.aw-workshop-image {
+  min-height: 145px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f2f5f8;
+}
+
+.aw-workshop-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 145px;
+  object-fit: cover;
+}
+
+.aw-image-placeholder {
+  height: 100%;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #9aa6b5;
+  font-size: 11px;
+}
+
+.aw-workshop-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.aw-workshop-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aw-workshop-title-row h3 {
+  margin: 3px 0 12px;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.aw-status {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f0f2f5;
+  color: #687589;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.status-published {
+  background: #eaf7ec;
+  color: #39804a;
+}
+
+.status-draft {
+  background: #fff4e5;
+  color: #bd761f;
+}
+
+.status-completed {
+  background: #e9f3fc;
+  color: #3977a8;
+}
+
+.status-cancelled {
+  background: #fff0f0;
+  color: #b84b4b;
+}
+
+.aw-workshop-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #78879b;
+  font-size: 11px;
+}
+
+.aw-workshop-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 13px;
+}
+
+.aw-workshop-bottom > strong {
+  font-size: 16px;
+}
+
+.aw-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.aw-secondary-button,
+.aw-danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid #e2e7ee;
+  border-radius: 8px;
+  background: white;
+  color: #526176;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aw-secondary-button:hover {
+  background: #f5f7fa;
+}
+
+.aw-danger-button {
+  color: #b83d3d;
+  border-color: #f0d1d1;
+}
+
+.aw-danger-button:hover {
+  background: #fff1f1;
+}
+
+.aw-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 190px;
+  padding: 25px;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  background: white;
+  color: #8995a5;
+  font-size: 12px;
+}
+
+.aw-empty-state strong {
+  color: #34445c;
+  font-size: 14px;
+}
+
+.aw-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 0;
+  color: #78879b;
+  font-size: 12px;
+}
+
+.aw-pagination button {
+  padding: 9px 13px;
+  border: 1px solid #e3e9f0;
+  border-radius: 8px;
+  background: white;
+  color: #34445c;
+  cursor: pointer;
+}
+
+.aw-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 25, 42, 0.55);
+  overflow-y: auto;
+}
+
+.aw-modal {
+  width: min(700px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.aw-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.aw-modal-header h2 {
+  margin: 7px 0 0;
+  font-size: 22px;
+}
+
+.aw-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.aw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #526176;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.aw-field-full {
+  grid-column: 1 / -1;
+}
+
+.aw-field textarea {
+  resize: vertical;
+}
+
+.aw-banner-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+  color: #78879b;
+  font-size: 11px;
+}
+
+.aw-banner-preview img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #f2f5f8;
+}
+
+.aw-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 24px;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f4;
+}
+
+@media (max-width: 700px) {
+  .admin-workshops {
+    padding: 18px 16px 24px;
+  }
+
+  .aw-page-heading {
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+  .aw-workshop-card {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-workshop-image,
+  .aw-workshop-image img {
+    max-height: 190px;
+  }
+
+  .aw-workshop-title-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-workshops {
+    padding: 16px 12px 20px;
+  }
+
+  .aw-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aw-toolbar-actions,
+  .aw-toolbar-actions select {
+    width: 100%;
+  }
+
+  .aw-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-field-full {
+    grid-column: auto;
+  }
+
+  .aw-modal {
+    padding: 18px;
+  }
+
+  .aw-workshop-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aw-card-actions {
+    justify-content: flex-start;
+  }
+}

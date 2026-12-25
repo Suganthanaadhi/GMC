@@ -1,0 +1,365 @@
+
+.admin-workshop-registrations {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 24px 26px 32px;
+  box-sizing: border-box;
+  color: #17243a;
+}
+
+.awr-page-heading {
+  margin-bottom: 24px;
+}
+
+.awr-page-heading h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.awr-page-heading p {
+  margin: 7px 0 0;
+  color: #78879b;
+  font-size: 13px;
+}
+
+.awr-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.awr-overview-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 19px;
+  background: white;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+}
+
+.awr-overview-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #fff3e5;
+  color: #e9902c;
+}
+
+.awr-overview-card > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.awr-overview-card span {
+  color: #78879b;
+  font-size: 11px;
+}
+
+.awr-overview-card strong {
+  font-size: 21px;
+}
+
+.awr-filter-panel {
+  padding: 18px;
+  margin-bottom: 16px;
+  background: white;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+}
+
+.awr-filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.awr-filter-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.awr-filter-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.awr-filter-heading span {
+  color: #8995a5;
+  font-size: 11px;
+}
+
+.awr-refresh-button {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e3e9f0;
+  border-radius: 8px;
+  background: white;
+  color: #526176;
+  cursor: pointer;
+}
+
+.awr-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.awr-filters {
+  display: grid;
+  grid-template-columns: minmax(210px, 1.5fr) repeat(3, minmax(145px, 1fr)) auto;
+  gap: 10px;
+}
+
+.awr-filters select,
+.awr-search input {
+  min-width: 0;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dfe6ee;
+  border-radius: 8px;
+  background: white;
+  color: #34445c;
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.awr-filters select:focus,
+.awr-search:focus-within {
+  border-color: #e9902c;
+  box-shadow: 0 0 0 3px rgba(233, 144, 44, 0.1);
+}
+
+.awr-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 11px;
+  border: 1px solid #dfe6ee;
+  border-radius: 8px;
+  color: #8995a5;
+}
+
+.awr-search input {
+  border: 0;
+  box-shadow: none;
+  padding-left: 0;
+}
+
+.awr-reset-button {
+  padding: 10px 15px;
+  border: 1px solid #e2e7ee;
+  border-radius: 8px;
+  background: white;
+  color: #526176;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.awr-table-container {
+  background: white;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.awr-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.awr-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.awr-table th {
+  padding: 15px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e6ebf1;
+  color: #758399;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.awr-table td {
+  padding: 16px;
+  border-bottom: 1px solid #edf0f4;
+  color: #526176;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.awr-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.awr-participant,
+.awr-workshop-name,
+.awr-payment-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.awr-participant strong,
+.awr-workshop-name strong,
+.awr-payment-details strong {
+  color: #26364d;
+  font-size: 12px;
+}
+
+.awr-participant span,
+.awr-workshop-name span,
+.awr-payment-details span,
+.awr-payment-details small {
+  color: #8995a5;
+  font-size: 10px;
+}
+
+.awr-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.awr-registration-confirmed,
+.awr-registration-attended,
+.awr-payment-paid {
+  background: #eaf7ec;
+  color: #39804a;
+}
+
+.awr-registration-pending,
+.awr-payment-pending {
+  background: #fff4e5;
+  color: #bd761f;
+}
+
+.awr-registration-cancelled,
+.awr-payment-failed {
+  background: #fff0f0;
+  color: #b84b4b;
+}
+
+.awr-payment-refunded {
+  background: #f0eaff;
+  color: #7954a8;
+}
+
+.awr-payment-not_required {
+  background: #e9f3fc;
+  color: #3977a8;
+}
+
+.awr-no-payment {
+  color: #8995a5;
+  font-size: 11px;
+}
+
+.awr-empty-state {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #8995a5;
+  font-size: 12px;
+}
+
+.awr-empty-state strong {
+  color: #34445c;
+  font-size: 14px;
+}
+
+.awr-error {
+  padding: 13px 15px;
+  margin-bottom: 17px;
+  border: 1px solid #f1cccc;
+  border-radius: 9px;
+  background: #fff1f1;
+  color: #b83232;
+  font-size: 13px;
+}
+
+.awr-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 0;
+  color: #78879b;
+  font-size: 12px;
+}
+
+.awr-pagination button {
+  padding: 9px 13px;
+  border: 1px solid #e3e9f0;
+  border-radius: 8px;
+  background: white;
+  color: #34445c;
+  cursor: pointer;
+}
+
+.awr-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .awr-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .awr-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-workshop-registrations {
+    padding: 18px 16px 24px;
+  }
+
+  .awr-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .awr-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .awr-search {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-workshop-registrations {
+    padding: 16px 12px 20px;
+  }
+}

@@ -1,0 +1,71 @@
+.admin-memberships { color: #17243a; max-width: 1500px; margin: 0 auto; }
+.admin-memberships-heading, .admin-membership-plans-head { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:24px; }
+.admin-memberships-heading h1 { margin:7px 0 5px; font-size:clamp(25px,3vw,34px); letter-spacing:-1.2px; }
+.admin-memberships-heading p, .admin-membership-plans-head p { margin:0; color:#78869a; font-size:13px; }
+.admin-eyebrow { color:#16afc4; font-size:9px; font-weight:800; letter-spacing:1.8px; }
+.admin-refresh-button, .membership-view-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #e4eaf0; background:#fff; color:#35445a; border-radius:9px; padding:10px 13px; font:600 12px inherit; cursor:pointer; }
+.admin-refresh-button:disabled { opacity:.5; cursor:wait; }
+.admin-membership-tabs { display:flex; gap:7px; border-bottom:1px solid #e8edf2; margin-bottom:20px; }
+.admin-membership-tabs button { border:0; border-bottom:2px solid transparent; padding:12px 16px; background:transparent; color:#78869a; font-size:13px; font-weight:700; cursor:pointer; }
+.admin-membership-tabs button.active { color:#17243a; border-color:#16afc4; }
+.admin-membership-notice, .admin-membership-error { padding:12px 15px; margin:12px 0; border-radius:9px; font-size:13px; }
+.admin-membership-notice { background:#edf8f5; color:#176b56; }
+.admin-membership-error { background:#fff1f0; color:#a53d37; }
+.admin-membership-toolbar { display:flex; gap:12px; margin:18px 0 12px; }
+.admin-membership-search { display:flex; align-items:center; gap:9px; flex:1; max-width:460px; padding:0 12px; border:1px solid #e3e9ef; border-radius:9px; color:#8b97a7; background:#fff; }
+.admin-membership-search input { width:100%; border:0; outline:0; padding:12px 0; color:#17243a; font:inherit; font-size:13px; }
+.admin-membership-toolbar select, .admin-app-review-actions select { border:1px solid #e3e9ef; border-radius:9px; background:#fff; color:#35445a; padding:10px 12px; font:inherit; font-size:12px; }
+.admin-membership-summary { color:#8490a0; font-size:11px; margin:12px 0; }
+.admin-membership-table-wrap { overflow-x:auto; border:1px solid #e9eef3; border-radius:12px; background:#fff; }
+.admin-membership-table { width:100%; border-collapse:collapse; min-width:780px; text-align:left; }
+.admin-membership-table th { padding:13px 15px; background:#f8fafc; color:#8a96a6; font-size:9px; letter-spacing:1px; text-transform:uppercase; }
+.admin-membership-table td { padding:15px; border-top:1px solid #edf1f5; color:#536176; font-size:12px; vertical-align:middle; }
+.admin-membership-table td strong, .admin-membership-table td small { display:block; }
+.admin-membership-table td strong { color:#26364c; font-size:12px; margin-bottom:4px; }
+.admin-membership-table td small { color:#8a96a6; font-size:10px; }
+.membership-status { display:inline-flex; border-radius:20px; padding:5px 9px; font-size:10px; font-weight:700; text-transform:capitalize; background:#f1f4f7; color:#667487; }
+.status-submitted { background:#fff5e8; color:#a96617; } .status-under_review { background:#eaf5fb; color:#24749a; } .status-approved { background:#eaf7f0; color:#27734e; } .status-rejected { background:#fff0ef; color:#b44c45; }
+.membership-payment-label { text-transform:capitalize; color:#39785b; font-weight:700; }
+.membership-view-button { padding:7px 10px; font-size:11px; }
+.admin-membership-empty { padding:55px 15px; text-align:center; border:1px dashed #dce4ec; border-radius:12px; color:#8490a0; font-size:13px; }
+.admin-membership-pagination { display:flex; justify-content:center; align-items:center; gap:18px; padding:18px; color:#78869a; font-size:12px; }
+.admin-membership-pagination button { border:1px solid #e2e8ef; background:white; border-radius:7px; padding:8px 12px; color:#35445a; cursor:pointer; } .admin-membership-pagination button:disabled { opacity:.4; cursor:not-allowed; }
+.admin-membership-plans-head { margin-top:24px; } .admin-membership-plans-head h2 { margin:0 0 5px; font-size:19px; }
+.admin-primary-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:9px; padding:11px 15px; background:#17243a; color:#fff; font-size:12px; font-weight:700; cursor:pointer; }
+.admin-primary-button:hover { background:#16afc4; }
+.admin-primary-button:disabled { opacity:.6; cursor:wait; }
+.admin-plan-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:15px; }
+.admin-plan-card { border:1px solid #e7edf2; border-radius:13px; background:#fff; padding:19px; box-shadow:0 5px 20px rgba(23,36,58,.035); }
+.admin-plan-card.inactive { opacity:.72; background:#fafbfd; }
+.admin-plan-top { display:flex; justify-content:space-between; align-items:center; }
+.admin-plan-top button, .admin-drawer-heading > button { display:grid; place-items:center; width:34px; height:34px; border:1px solid #e7edf2; border-radius:8px; background:white; color:#56657a; cursor:pointer; }
+.plan-active, .plan-inactive { border-radius:20px; padding:5px 9px; font-size:10px; font-weight:700; } .plan-active { background:#eaf7f0; color:#27734e; } .plan-inactive { background:#f1f3f5; color:#758195; }
+.admin-plan-card h3 { margin:19px 0 8px; font-size:17px; }
+.admin-plan-price { font-size:25px; font-weight:800; letter-spacing:-.8px; } .admin-plan-price small { color:#8591a1; font-size:11px; font-weight:500; letter-spacing:0; }
+.admin-plan-card p { color:#68768a; font-size:12px; margin:13px 0 20px; }
+.admin-plan-created { color:#99a3b0; font-size:10px; }
+.admin-membership-overlay { position:fixed; z-index:300; inset:0; display:flex; justify-content:flex-end; background:rgba(15,27,44,.42); backdrop-filter:blur(4px); }
+.admin-membership-drawer { width:min(620px,100%); height:100%; overflow-y:auto; padding:28px; background:#fff; box-shadow:-20px 0 60px rgba(0,0,0,.13); }
+.admin-drawer-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:25px; }
+.admin-drawer-heading h2 { margin:7px 0 5px; font-size:24px; } .admin-drawer-heading p { margin:0; color:#8793a3; font-size:12px; }
+.admin-app-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:25px; }
+.admin-app-detail-grid > div, .admin-app-data > div { padding:13px; border:1px solid #edf1f4; border-radius:9px; }
+.admin-app-detail-grid small, .admin-app-detail-grid strong, .admin-app-data small, .admin-app-data strong { display:block; }
+.admin-app-detail-grid small, .admin-app-data small { color:#8a96a6; font-size:10px; text-transform:capitalize; margin-bottom:5px; }
+.admin-app-detail-grid strong, .admin-app-data strong { color:#35445a; font-size:12px; overflow-wrap:anywhere; }
+.admin-membership-drawer h3 { margin:22px 0 11px; font-size:14px; }
+.admin-app-data { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.admin-app-payment { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #edf1f4; font-size:12px; }
+.admin-app-payment strong, .admin-app-payment small { display:block; } .admin-app-payment small { color:#8995a4; font-size:10px; margin-top:4px; }
+.admin-app-payment > span { text-transform:capitalize; font-weight:700; color:#38765a; }
+.admin-app-no-payment { color:#8995a4; font-size:12px; }
+.admin-app-review-actions { margin-top:24px; padding:15px; border-radius:10px; background:#f7f9fb; }
+.admin-app-review-actions label { display:flex; align-items:center; justify-content:space-between; gap:12px; color:#35445a; font-size:12px; font-weight:700; }
+.admin-app-review-actions p { margin:10px 0 0; color:#8a96a6; font-size:10px; }
+.admin-plan-modal { width:min(520px,calc(100% - 30px)); align-self:center; margin:auto; padding:25px; border-radius:15px; background:#fff; box-shadow:0 25px 70px rgba(0,0,0,.2); }
+.admin-plan-modal > label:not(.admin-plan-check), .admin-plan-form-grid label { display:flex; flex-direction:column; gap:7px; margin:14px 0; color:#536176; font-size:11px; font-weight:700; }
+.admin-plan-modal input:not([type="checkbox"]) { width:100%; box-sizing:border-box; padding:11px; border:1px solid #e2e8ef; border-radius:8px; color:#17243a; font:inherit; }
+.admin-plan-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.admin-plan-check { display:flex; align-items:center; gap:9px; margin:13px 0; color:#536176; font-size:12px; }
+.admin-save-plan { width:100%; margin-top:12px; }
+@media(max-width:650px) { .admin-memberships-heading, .admin-membership-plans-head { align-items:flex-start; flex-direction:column; } .admin-membership-toolbar { flex-direction:column; } .admin-membership-search { max-width:none; } .admin-membership-toolbar select { width:100%; } .admin-membership-drawer { padding:20px; } .admin-app-data { grid-template-columns:1fr; } }

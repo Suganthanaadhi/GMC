@@ -1,0 +1,517 @@
+
+:root {
+  --gmc-sidebar-width: 270px;
+  --gmc-navy: #17243a;
+  --gmc-orange: #f49a35;
+  --gmc-light-bg: #f5f7fa;
+  --gmc-border: #e8edf2;
+  --gmc-muted: #788397;
+}
+
+/* GLOBAL RESET */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.gmc-app-shell {
+  display: grid;
+  grid-template-columns: var(--gmc-sidebar-width) minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--gmc-light-bg);
+  color: var(--gmc-navy);
+}
+
+/* =================================
+   DESKTOP SIDEBAR
+================================= */
+
+.gmc-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+
+  display: flex;
+  flex-direction: column;
+
+  width: var(--gmc-sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+
+  background: #fff;
+  border-right: 1px solid var(--gmc-border);
+
+  overflow: hidden;
+  align-self: start;
+}
+
+.gmc-sidebar-brand {
+  flex-shrink: 0;
+  min-height: 88px;
+  padding: 18px 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--gmc-border);
+}
+
+.gmc-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--gmc-navy);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.gmc-brand-link img {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+}
+
+.gmc-brand-link span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.gmc-brand-link small {
+  color: var(--gmc-orange);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+.gmc-sidebar-close {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--gmc-navy);
+}
+
+.gmc-sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 25px 15px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gmc-nav-section-label {
+  padding: 0 12px;
+  margin-bottom: 12px;
+
+  color: #98a1af;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.gmc-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gmc-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 47px;
+  padding: 11px 13px;
+
+  border-radius: 9px;
+
+  color: #647084;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gmc-nav-link:hover {
+  background: #f5f7fa;
+  color: var(--gmc-navy);
+}
+
+.gmc-nav-link-active {
+  background: #fff3e5;
+  color: #c87516;
+}
+
+.gmc-nav-link-active:hover {
+  background: #ffecd6;
+  color: #b96b13;
+}
+
+.gmc-nav-link svg {
+  flex-shrink: 0;
+}
+
+.gmc-nav-divider {
+  height: 1px;
+  margin: 20px 5px;
+  background: var(--gmc-border);
+}
+
+/* =================================
+   SIDEBAR FOOTER
+================================= */
+
+.gmc-sidebar-footer {
+  flex-shrink: 0;
+  padding: 17px 16px;
+
+  border-top: 1px solid var(--gmc-border);
+  background: #fff;
+}
+
+.gmc-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.gmc-user-avatar {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--gmc-navy);
+  color: #fff;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gmc-user-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.gmc-user-details strong {
+  overflow: hidden;
+  color: var(--gmc-navy);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gmc-user-details small {
+  color: var(--gmc-muted);
+  font-size: 11px;
+}
+
+.gmc-logout-button {
+  width: 100%;
+  min-height: 42px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #f0dede;
+  border-radius: 8px;
+
+  background: #fff;
+  color: #d44d4d;
+
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gmc-logout-button:hover {
+  background: #fff5f5;
+}
+
+.gmc-logout-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+.gmc-main-area {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.gmc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+
+  min-height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 14px 30px;
+
+  border-bottom: 1px solid var(--gmc-border);
+
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+}
+
+.gmc-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.gmc-page-heading span {
+  color: #929bab;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.gmc-page-heading h2 {
+  margin: 4px 0 0;
+  color: var(--gmc-navy);
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.gmc-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gmc-topbar-user > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gmc-topbar-user strong {
+  color: var(--gmc-navy);
+  font-size: 12px;
+}
+
+.gmc-topbar-user small {
+  color: var(--gmc-muted);
+  font-size: 10px;
+}
+
+.gmc-menu-button {
+  display: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+
+  border: 1px solid var(--gmc-border);
+  border-radius: 9px;
+
+  background: #fff;
+  color: var(--gmc-navy);
+  cursor: pointer;
+}
+
+.gmc-page-content {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 82px);
+  min-height: calc(100dvh - 82px);
+}
+
+/* =================================
+   REMOVE DUPLICATE PAGE HEADERS
+================================= */
+
+.gmc-page-content .site-header,
+.gmc-page-content .question-detail-header,
+.gmc-page-content .forum-header,
+.gmc-page-content .membership-header {
+  display: none !important;
+}
+
+/* =================================
+   DASHBOARD SHARED LAYOUT
+================================= */
+
+.gmc-page-content .dashboard-page.dashboard-layout {
+  display: block !important;
+  min-height: calc(100vh - 82px);
+  background: transparent;
+}
+
+.gmc-page-content .dashboard-sidebar,
+.gmc-page-content .dashboard-topbar,
+.gmc-page-content .dashboard-overlay {
+  display: none !important;
+}
+
+.gmc-page-content .dashboard-main {
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+.gmc-page-content .dashboard-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* =================================
+   MOBILE OVERLAY
+================================= */
+
+.gmc-sidebar-overlay {
+  display: none;
+}
+
+/* =================================
+   TABLET AND MOBILE
+================================= */
+
+@media (max-width: 900px) {
+  .gmc-app-shell {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .gmc-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    z-index: 1300;
+
+    width: min(300px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+
+    box-shadow: none;
+  }
+
+  .gmc-sidebar.gmc-sidebar-open {
+    transform: translateX(0);
+    box-shadow: 12px 0 35px rgba(15, 30, 50, 0.18);
+  }
+
+  .gmc-sidebar-close {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .gmc-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1250;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+    background: rgba(14, 25, 42, 0.48);
+  }
+
+  .gmc-main-area {
+    grid-column: 1;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  .gmc-menu-button {
+    display: grid;
+  }
+
+  .gmc-topbar {
+    min-height: 72px;
+    padding: 12px 18px;
+  }
+
+  .gmc-page-content {
+    min-height: calc(100vh - 72px);
+  }
+
+  .gmc-page-content .dashboard-page.dashboard-layout {
+    min-height: calc(100vh - 72px);
+  }
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 560px) {
+  .gmc-topbar {
+    padding: 11px 13px;
+  }
+
+  .gmc-page-heading span {
+    font-size: 8px;
+  }
+
+  .gmc-page-heading h2 {
+    font-size: 16px;
+  }
+
+  .gmc-topbar-user > div:last-child {
+    display: none;
+  }
+
+  .gmc-topbar-user .gmc-user-avatar {
+    width: 35px;
+    height: 35px;
+  }
+}

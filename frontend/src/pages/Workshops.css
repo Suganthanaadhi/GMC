@@ -1,0 +1,745 @@
+
+/* WORKSHOPS PAGE */
+
+.workshops-page {
+  width: 100%;
+  background: #fff;
+}
+
+.workshop-nav-active {
+  color: var(--cyan) !important;
+}
+
+/* HERO */
+
+.workshops-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 80% 50%, rgba(22, 175, 196, 0.09), transparent 32%),
+    linear-gradient(115deg, #fff, #f7fafc);
+}
+
+.workshops-hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 45px;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  position: relative;
+  z-index: 2;
+}
+
+.workshops-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #78879a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.workshops-eyebrow span {
+  width: 27px;
+  height: 2px;
+  background: var(--orange);
+}
+
+.workshops-hero h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(43px, 5vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 27px 0 22px;
+}
+
+.workshops-hero h1 span {
+  color: var(--cyan);
+}
+
+.workshops-hero-content > div > p {
+  max-width: 520px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.workshops-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.workshops-primary-btn,
+.workshops-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.workshops-primary-btn {
+  background: var(--navy);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 7px;
+  transition: 0.25s;
+}
+
+.workshops-primary-btn:hover {
+  background: var(--cyan);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.workshops-secondary-btn {
+  color: var(--navy);
+}
+
+.workshops-secondary-btn:hover {
+  color: var(--cyan);
+}
+
+.workshops-hero-orb {
+  position: absolute;
+  border: 1px solid rgba(22, 175, 196, 0.13);
+  border-radius: 50%;
+}
+
+.orb-one {
+  width: 400px;
+  height: 400px;
+  top: -260px;
+  right: 10%;
+}
+
+.orb-two {
+  width: 230px;
+  height: 230px;
+  bottom: -160px;
+  left: -90px;
+}
+
+/* HERO VISUAL */
+
+.workshops-hero-visual {
+  height: 390px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.workshops-visual-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 175, 196, 0.25);
+}
+
+.circle-outer {
+  width: 320px;
+  height: 320px;
+  border-style: dashed;
+  animation: workshopOrbit 35s linear infinite;
+}
+
+.circle-inner {
+  width: 230px;
+  height: 230px;
+  border-color: rgba(244, 154, 53, 0.4);
+  animation: workshopOrbit 28s linear infinite reverse;
+}
+
+.workshops-visual-center {
+  width: 145px;
+  height: 145px;
+  background: var(--navy);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  box-shadow: 0 20px 55px rgba(23, 36, 58, 0.2);
+  z-index: 2;
+}
+
+.workshops-visual-center svg {
+  color: var(--orange);
+}
+
+.workshops-visual-center span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.workshops-floating-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--navy);
+  border-radius: 7px;
+  box-shadow: 0 10px 30px rgba(23, 36, 58, 0.07);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.label-tech {
+  top: 35px;
+  right: 10px;
+}
+
+.label-tech svg {
+  color: var(--orange);
+}
+
+.label-build {
+  left: 0;
+  bottom: 55px;
+}
+
+.label-build svg {
+  color: var(--cyan);
+}
+
+.label-grow {
+  right: 0;
+  bottom: 20px;
+}
+
+.label-grow svg {
+  color: var(--green);
+}
+
+@keyframes workshopOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* SECTION HEADINGS */
+
+.upcoming-workshops-section,
+.previous-workshops-section {
+  padding: 100px 0;
+}
+
+.upcoming-workshops-section {
+  background: white;
+}
+
+.previous-workshops-section {
+  background: var(--surface);
+}
+
+.workshops-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 45px;
+}
+
+.workshops-section-heading h2 {
+  color: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-size: clamp(33px, 4vw, 46px);
+  letter-spacing: -1.8px;
+  font-weight: 800;
+  margin: 16px 0 0;
+}
+
+.workshops-section-heading h2 span {
+  color: var(--cyan);
+}
+
+.workshops-section-heading > p {
+  max-width: 390px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* UPCOMING CARDS */
+
+.upcoming-workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 420px), 1fr)
+  );
+  gap: 22px;
+  align-items: stretch;
+}
+
+.upcoming-workshop-card {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.upcoming-workshop-card:hover {
+  box-shadow: 0 18px 45px rgba(23, 36, 58, 0.09);
+}
+
+.workshop-card-banner {
+  min-height: 155px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.workshop-card-banner.cyan {
+  background: linear-gradient(125deg, #e0f5f7, #eef5fb);
+  color: #159cad;
+}
+
+.workshop-card-banner span {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.workshop-card-banner svg {
+  margin: 5px;
+}
+
+.upcoming-workshop-content {
+  padding: 27px;
+}
+
+.workshop-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #9a7b42;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.workshop-status span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.upcoming-workshop-content h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  color: var(--navy);
+  font-weight: 800;
+  margin: 15px 0 10px;
+}
+
+.upcoming-workshop-content > p {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.workshop-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 20px;
+  padding: 18px 0;
+  margin-top: 15px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.workshop-details span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #657387;
+}
+
+.workshop-details svg {
+  color: var(--cyan);
+}
+
+.workshop-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.workshop-card-footer > span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.workshop-card-footer button {
+  background: #f0f3f6;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 14px;
+  color: #8793a2;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+/* PREVIOUS WORKSHOPS */
+
+.previous-workshops-empty {
+  background: white;
+  border: 1px dashed #d8e0e8;
+  border-radius: 14px;
+  text-align: center;
+  padding: 65px 25px;
+}
+
+.previous-workshops-empty > div {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: #e8f8fa;
+  color: var(--cyan);
+  border-radius: 15px;
+  margin: 0 auto 20px;
+}
+
+.previous-workshops-empty h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 19px;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.previous-workshops-empty p {
+  max-width: 470px;
+  margin: 10px auto 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SUGGEST A WORKSHOP */
+
+.suggest-workshop-section {
+  padding: 35px 0 100px;
+  background: white;
+}
+
+.suggest-workshop-card {
+  background: var(--navy);
+  border-radius: 17px;
+  padding: 65px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  color: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.suggest-workshop-copy,
+.suggest-workshop-form {
+  position: relative;
+  z-index: 2;
+}
+
+.suggest-workshop-copy .section-kicker {
+  color: #9aafc3;
+}
+
+.suggest-workshop-copy h2 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(35px, 4vw, 47px);
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.suggest-workshop-copy h2 span {
+  color: #6ed0d5;
+}
+
+.suggest-workshop-copy p {
+  max-width: 440px;
+  color: #bdc8d6;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.suggest-workshop-form {
+  background: white;
+  border-radius: 12px;
+  padding: 27px;
+}
+
+.suggest-workshop-form label {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.suggest-workshop-form textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #dfe5ed;
+  border-radius: 8px;
+  padding: 13px;
+  color: var(--navy);
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.suggest-workshop-form textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(22, 175, 196, 0.1);
+}
+
+.suggest-workshop-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--navy);
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 13px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 15px;
+  transition: 0.25s;
+}
+
+.suggest-workshop-form button:hover {
+  background: var(--cyan);
+}
+
+.suggestion-feedback {
+  color: #39834a;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .workshops-hero-content {
+    grid-template-columns: 1fr 0.8fr;
+    gap: 15px;
+  }
+
+  .workshops-hero-visual {
+    transform: scale(0.85);
+  }
+
+  .suggest-workshop-card {
+    padding: 45px;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 820px) {
+  .workshops-hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .workshops-eyebrow,
+  .workshops-hero-actions {
+    justify-content: center;
+  }
+
+  .workshops-hero-content > div > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .workshops-hero-visual {
+    height: 330px;
+    transform: scale(0.85);
+  }
+
+  .workshops-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .suggest-workshop-card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .workshops-hero {
+    min-height: auto;
+  }
+
+  .workshops-hero-content {
+    padding-top: 65px;
+    padding-bottom: 40px;
+  }
+
+  .workshops-hero h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+  }
+
+  .workshops-hero-content > div > p {
+    font-size: 13px;
+  }
+
+  .workshops-hero-actions {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .workshops-hero-visual {
+    height: 290px;
+    transform: scale(0.72);
+    margin: -5px 0;
+  }
+
+  .upcoming-workshops-section,
+  .previous-workshops-section {
+    padding: 70px 0;
+  }
+
+  .workshops-section-heading h2 {
+    font-size: 34px;
+  }
+
+  .suggest-workshop-section {
+    padding: 10px 0 70px;
+  }
+
+  .suggest-workshop-card {
+    padding: 32px 22px;
+  }
+
+  .suggest-workshop-copy h2 {
+    font-size: 36px;
+  }
+
+  .suggest-workshop-form {
+    padding: 20px;
+  }
+}
+
+.workshop-card-banner {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  min-height: 150px;
+  padding: 0;
+  overflow: hidden;
+  background: #eef5fb;
+}
+
+.workshop-card-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.upcoming-workshop-content {
+  padding: clamp(18px, 3vw, 27px);
+  min-width: 0;
+}
+
+.upcoming-workshop-content h3 {
+  overflow-wrap: break-word;
+}
+
+.upcoming-workshop-content > p {
+  overflow-wrap: break-word;
+}
+
+.workshop-card-footer {
+  flex-wrap: wrap;
+}
+
+.workshop-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  background: var(--navy);
+  color: white;
+  border-radius: 7px;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.workshop-card-footer a:hover {
+  background: var(--cyan);
+  color: white;
+}
+
+.workshop-register-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.payment-feedback {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.payment-success {
+  color: #176b37;
+  background: #e9f8ee;
+  border: 1px solid #b9e7c8;
+}
+
+.payment-error {
+  color: #a12d2d;
+  background: #fff0f0;
+  border: 1px solid #f2caca;
+}
